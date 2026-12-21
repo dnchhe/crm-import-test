@@ -83,3 +83,9 @@ if __name__ == "__main__":
     print_table(["day", "leads", "prepayments", "house_nights"], query(db, "report.sql"))
     print()
     print_table(["lead", "utm", "visit", "lead_at", "booking", "cancelled", "first_paid"], query(db, "chain.sql"))
+    print()
+    problems = query(db, "checks.sql")
+    if problems:
+        print_table(["problem", "ref"], problems)
+    else:
+        print("сверка: расхождений нет")

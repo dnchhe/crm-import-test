@@ -11,6 +11,10 @@ EVENTS = (Path(__file__).parent / "events.jsonl").read_text().splitlines()
 EXPECTED = [("2026-07-10", 3, 1, 2)]
 
 
+def pick(*parts):
+    return next(line for line in EVENTS if all(part in line for part in parts))
+
+
 def imported(*batches):
     db = connect()
     for lines in batches:
@@ -46,16 +50,12 @@ def test_repeated_payment_and_extra_payment_keep_one_first_prepayment():
 
 
 def test_extra_payment_arriving_first_does_not_become_first_prepayment():
-    p1 = next(l for l in EVENTS if '"P1"' in l)
-    p2 = next(l for l in EVENTS if '"P2"' in l)
-    db = imported([p2, p1])
+    db = imported([pick('"P2"'), pick('"P1"')])
     assert db.execute("SELECT * FROM first_payments").fetchall() == [("B1", "2026-07-10 08:00:00")]
 
 
 def test_visit_arriving_after_form_is_linked():
-    form = next(l for l in EVENTS if '"F1"' in l)
-    visit = next(l for l in EVENTS if '"type": "visit"' in l)
-    db = imported([form], [visit])
+    db = imported([pick('"F1"')], [pick('"visit"')])
     chain = {row[0]: row for row in query(db, "chain.sql")}
     assert chain["tilda/site/F1"][1:3] == ("yandex", "2026-07-10 07:07:00")
 
@@ -71,3 +71,16 @@ def test_day_is_counted_by_moscow_time():
     # 00:30 по Москве это ещё предыдущий день по UTC
     line = '{"type": "lead", "source": "vk", "account": "vk1", "id": "7", "at": "2026-07-11T00:30:00+03:00"}'
     assert query(imported([line]), "report.sql") == [("2026-07-11", 1, 0, 0)]
+
+
+def test_sample_has_no_discrepancies():
+    assert query(imported(EVENTS), "checks.sql") == []
+
+
+def test_orphans_show_up_in_checks():
+    db = imported([pick('"P1"'), pick('"F1"'), pick('"booking"', '"B2"')])
+    assert query(db, "checks.sql") == [
+        ("бронь без заявки", "B2"),
+        ("визит не найден", "tilda/site/F1"),
+        ("платёж без брони", "P1"),
+    ]

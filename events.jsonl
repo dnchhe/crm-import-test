@@ -1,0 +1,11 @@
+{"type": "lead", "source": "vk", "account": "vk1", "id": "42", "at": "2026-07-10T10:00:00+03:00"}
+{"type": "lead", "source": "vk", "account": "vk2", "id": "42", "at": "2026-07-10T10:05:00+03:00"}
+{"type": "lead", "source": "vk", "account": "vk1", "id": "42", "at": "2026-07-10T10:00:00+03:00"}
+{"type": "lead", "source": "tilda", "account": "site", "id": "F1", "visit_id": "V1", "at": "2026-07-10T10:10:00+03:00"}
+{"type": "booking", "id": "B1", "lead_source": "vk", "lead_account": "vk1", "lead_id": "42", "houses": 1, "nights": 2, "at": "2026-07-10T10:30:00+03:00"}
+{"type": "booking", "id": "B2", "lead_source": "vk", "lead_account": "vk2", "lead_id": "42", "houses": 1, "nights": 1, "at": "2026-07-10T10:40:00+03:00"}
+{"type": "visit", "id": "V1", "utm_source": "yandex", "at": "2026-07-10T10:07:00+03:00"}
+{"type": "payment", "id": "P1", "booking_id": "B1", "amount": 5000, "at": "2026-07-10T11:00:00+03:00"}
+{"type": "payment", "id": "P1", "booking_id": "B1", "amount": 5000, "at": "2026-07-10T11:00:00+03:00"}
+{"type": "booking_cancelled", "id": "B2", "at": "2026-07-10T12:00:00+03:00"}
+{"type": "payment", "id": "P2", "booking_id": "B1", "amount": 10000, "at": "2026-07-10T15:00:00+03:00"}
